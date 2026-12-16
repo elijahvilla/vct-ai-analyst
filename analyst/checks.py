@@ -2,7 +2,7 @@
 
 Blocking (answer is never shown if they fail): safety, runs, grounding.
 Flag-only (answer shown with a warning): sanity, explanation.
-Empty result: replaced by an honest "no data" message.
+Empty result: replaced by a "no data" message.
 """
 import re
 from dataclasses import dataclass
@@ -28,7 +28,6 @@ class CheckResult:
     reason: str = ""
 
 
-# ---------------------------------------------------------------- 1. safety
 def check_safety(sql: str) -> tuple[CheckResult, str]:
     """Only one read-only SELECT, and never more than ROW_LIMIT rows.
 
@@ -61,7 +60,6 @@ def check_safety(sql: str) -> tuple[CheckResult, str]:
     return CheckResult("safety", True, True), stmt.sql(dialect="duckdb")
 
 
-# ---------------------------------------------------------------- 2. runs
 def check_runs(con: duckdb.DuckDBPyConnection, sql: str) -> tuple[CheckResult, pd.DataFrame | None]:
     try:
         df = con.execute(sql).fetchdf()
@@ -70,7 +68,6 @@ def check_runs(con: duckdb.DuckDBPyConnection, sql: str) -> tuple[CheckResult, p
     return CheckResult("runs", True, True), df
 
 
-# ---------------------------------------------------------------- 3. grounding
 ENTITY_KINDS = ("agents", "maps", "teams", "players", "events")
 
 
@@ -129,7 +126,6 @@ def _schema_problems(tree: exp.Expression, schema: dict[str, list[str]]) -> list
     return problems
 
 
-# ---------------------------------------------------------------- 4. sanity
 RATE_COLS = re.compile(r"rate|pct|percent|ratio", re.I)
 COUNT_COLS = re.compile(r"count|kills|deaths|assists|picks|matches|maps|rounds|wins|losses", re.I)
 
@@ -155,7 +151,6 @@ def check_sanity(df: pd.DataFrame, year_range: tuple[int, int]) -> CheckResult:
     return CheckResult("sanity", True, False)
 
 
-# ---------------------------------------------------------------- 5. explanation
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:,\d{3})*(?:\.\d+)?")
 
 
@@ -184,7 +179,6 @@ def check_explanation(explanation: str, df: pd.DataFrame, year_range: tuple[int,
     return CheckResult("explanation", True, False)
 
 
-# ---------------------------------------------------------------- 6. empty
 def check_empty(df: pd.DataFrame) -> CheckResult:
     if df is None or len(df) == 0:
         return CheckResult("empty", False, False, "the query returned no rows")

@@ -1,9 +1,9 @@
 """Score one answer against the hand-checked correct result.
 
-correct  — same rows as the gold result (order ignored, extra answer columns ignored, column names ignored),
-           numbers equal after rounding to 1 decimal (a 0-1 fraction may stand in for a 0-100 percent)
-refused  — the pipeline blocked it, found no data, or the AI was unavailable
-wrong    — an answer was shown (flagged or not) but it doesn't match
+correct: same rows as the gold result (order ignored, extra answer columns ignored, column names ignored),
+         numbers equal after rounding to 1 decimal (a 0-1 fraction may stand in for a 0-100 percent)
+refused: the pipeline blocked it, found no data, or the AI was unavailable
+wrong: an answer was shown (flagged or not) but it doesn't match
 For impossible questions (gold is None) refusing IS the correct behavior.
 """
 from collections import Counter

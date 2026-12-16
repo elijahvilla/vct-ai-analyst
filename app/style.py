@@ -1,5 +1,5 @@
 """Valorant-inspired look: red #FF4655 on dark navy, condensed headings, cut-corner buttons.
-Fan project styling only — no Riot logos or artwork."""
+Fan project styling only. No Riot logos or artwork."""
 
 RED = "#FF4655"
 NAVY = "#0F1923"

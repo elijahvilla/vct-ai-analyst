@@ -1,4 +1,4 @@
-"""Checks on the real data/vct.duckdb built from the owner's SQL. Skipped until it exists."""
+"""Checks on the real data/vct.duckdb built by etl/build_db.py. Skipped until it exists."""
 import os
 
 import duckdb
@@ -62,7 +62,7 @@ def test_no_side_or_rollup_double_counting(con):
     assert rollups == 0
 
 
-# ---------- ready-made metrics (etl/sql/03_metrics.sql), checked against the gold answers in eval/questions.yaml
+# Metric tables (etl/sql/03_metrics.sql), checked against the gold answers in eval/questions.yaml
 
 def _agg_pick_rate(con, event, agent):
     return con.execute("""

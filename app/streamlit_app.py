@@ -1,4 +1,4 @@
-"""VCT AI Analyst — ask about pro Valorant in plain English.  Run: streamlit run app/streamlit_app.py"""
+"""VCT AI Analyst: ask about pro Valorant in plain English. Run: streamlit run app/streamlit_app.py"""
 import html
 import pathlib
 import sys

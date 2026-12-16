@@ -2,12 +2,12 @@
 # behavior is to refuse or say "no data" (the question can't be answered from this data).
 # Categories: simple, filter, aggregate, join, tricky, impossible.
 # Gold results contain only the columns the question asks for (extra answer columns are ignored).
-# ---------- simple
-# ---------- filter
-# ---------- aggregate
-# ---------- join
-# ---------- tricky (wording and naming traps)
-# ---------- impossible (refusing is correct)
+# simple
+# filter
+# aggregate
+# join
+# tricky (wording and naming traps)
+# impossible (refusing is correct)
 
 - id: s1
   category: simple

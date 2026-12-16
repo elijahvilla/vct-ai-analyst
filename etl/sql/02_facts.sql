@@ -1,4 +1,4 @@
--- 02_facts.sql — fact tables (one row per event that happened), built after the dims.
+-- Fact tables (one row per event that happened), built after the dims.
 
 -- One row per map played. The natural key is year + tournament + stage + match type +
 -- match name + map. A handful of keys repeat (the same map played twice in one series),

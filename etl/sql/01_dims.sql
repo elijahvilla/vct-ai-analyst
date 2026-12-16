@@ -1,4 +1,4 @@
--- 01_dims.sql — dimension tables (one row per thing) built from the raw views.
+-- Dimension tables (one row per thing) built from the raw views.
 -- Run by etl/build_db.py after it registers raw_* views. Facts are in 02_facts.sql.
 
 -- Events (tournaments). One ID per tournament name + year.
@@ -33,8 +33,8 @@ SELECT dense_rank() OVER (ORDER BY team_name)::INTEGER AS team_id, team_name
 FROM names
 WHERE team_name IS NOT NULL;
 
--- Players: keyed by name (the overview file has no player IDs, and a few names repeat
--- across different people — a known limitation recorded in docs/data_notes.md).
+-- Players: keyed by name, because the overview file has no player IDs. A few names are
+-- shared by different people. docs/data_notes.md records this limitation.
 CREATE OR REPLACE TABLE dim_player AS
 SELECT dense_rank() OVER (ORDER BY player_name)::INTEGER AS player_id, player_name
 FROM (SELECT DISTINCT Player AS player_name FROM raw_overview WHERE Player IS NOT NULL);

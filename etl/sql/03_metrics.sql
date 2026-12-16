@@ -1,5 +1,5 @@
--- 03_metrics.sql — ready-made metrics with the tricky math done once, correctly.
--- The AI is told to prefer these tables, so it doesn't re-derive pick and win rates each time.
+-- Precomputed metric tables. The prompt tells the AI to use them, so it doesn't re-derive
+-- pick and win rates in every query.
 -- Only counts are stored: a per-row percentage invites averaging percentages (a wrong answer).
 
 -- One row per event + map + agent.
